@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estante Virtual</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Estante Virtual</h1>
+        <p>Organize suas leituras em um só lugar!</p>
+    </header>
+
+    <main>
+        <section class="pesquisa">
+            <h2>Pesquisar livros</h2>
+            <input type="text" id="pesquisa-livro" placeholder="Digite o nome do livro">
+            <button id="btn-pesquisar">Pesquisar</button>
+            <div id="resultados-pesquisa"></div>
+        </section>
+        <section class="estante">
+            <h2>Minha Estante</h2>
+            <div class="categorias">
+                <div class="categoria">
+                    <h3>Quero Ler</h3>
+                    <div id="quero-ler"></div>
+                </div>
+                <div class="categoria">
+                    <h3>Lendo</h3>
+                    <div id="lendo"></div>
+                </div>
+                <div class="categoria">
+                    <h3>Lidos</h3>
+                    <div id="lidos"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
