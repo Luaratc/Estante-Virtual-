@@ -4,7 +4,7 @@ let resultadoPesquisa = document.getElementById("resultados-pesquisa");
 
 let estante = [];
 
-//PESQUISAR LIVROS
+// PESQUISAR LIVROS
 function pesquisarLivros() {
     let nomeLivro = pesquisaLivro.value;
 
@@ -12,31 +12,50 @@ function pesquisarLivros() {
         alert("Digite o nome de um livro!");
         return;
     }
-    fetch("https://www.googleapis.com/books/v1/volumes?q=" + nomeLivro)
-        .then(resposta => resposta.json())
+
+    fetch("https://openlibrary.org/search.json?q=" + encodeURIComponent(nomeLivro) + "&fields=title,author_name,cover_i&limit=10")
+        .then(resposta => {
+            if (!resposta.ok) {
+                throw new Error("Não foi possível pesquisar os livros. Tente novamente!");
+            }
+
+            return resposta.json();
+        })
         .then(dados => {
             resultadoPesquisa.innerHTML = "";
-            if (dados.items) {
-                for (let i = 0; i < dados.items.length; i++) {
-                    let livro = dados.items[i].volumeInfo;
 
-                    let titulo = livro.tittle;
-                    let autor = livro.authors ? livro.authors[0] : "Autor desconhecido";
+            if (dados.docs && dados.docs.length > 0) {
+
+                for (let i = 0; i < dados.docs.length; i++) {
+                    let livro = dados.docs[i];
+
+                    let titulo = livro.title;
+                    let autor = livro.author_name ? livro.author_name[0] : "Autor desconhecido";
+
                     let resultado = document.createElement("div");
+
                     resultado.innerHTML = `
-                    <h3> ${titulo} </h3>
+                    <h3>${titulo}</h3>
                     <p>${autor}</p>
                     <button>Adicionar à estante</button>
                     `;
+
                     let btnAdicionar = resultado.querySelector("button");
+
                     btnAdicionar.addEventListener("click", function () {
                         adicionarLivro(titulo, autor);
                     });
+
                     resultadoPesquisa.appendChild(resultado);
                 }
+
             } else {
-                resultadoPesquisa.innerHTML = "<p>Nenhum livro encontrado.<p>";
+                resultadoPesquisa.innerHTML = "<p>Nenhum livro encontrado.</p>";
             }
+        })
+        .catch(erro => {
+            resultadoPesquisa.innerHTML =
+                `<p class="mensagem-erro">${erro.message}</p>`;
         });
 }
 
