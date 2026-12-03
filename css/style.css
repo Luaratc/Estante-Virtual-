@@ -162,3 +162,26 @@ font-size: 26px;
 }
 
 }
+
+#resultados-pesquisa img,
+.categoria img {
+width: 110px;
+height: 155px;
+object-fit: contain;
+display: block;
+margin-bottom: 12px;
+border-radius: 5px;
+}
+
+#mensagem-pesquisa {
+margin-top: 12px;
+font-size: 14px;
+color: #795548;
+}
+
+#resultados-pesquisa > div {
+margin-bottom: 15px;
+padding: 18px;
+background-color: #f5f1eb;
+border-radius: 10px;
+}
