@@ -1,6 +1,6 @@
 let pesquisaLivro = document.getElementById("pesquisa-livro");
-let btnPesquisar = document.getElementById("btn-pesquisa");
-let resultadoPesquisa = document.getElementById("resultado-pesquisa");
+let btnPesquisar = document.getElementById("btn-pesquisar");
+let resultadoPesquisa = document.getElementById("resultados-pesquisa");
 
 let estante = [];
 
@@ -22,12 +22,13 @@ function pesquisarLivros() {
 
                     let titulo = livro.tittle;
                     let autor = livro.authors ? livro.authors[0] : "Autor desconhecido";
-                    resultadoPesquisa.innerHTML += `
-                <h3>${titulo}</h3>
-                <p>${autor}</p>
-                <button>Adicionar à estante</button>
-                `;
-                    let btnAdicionar = resultadoPesquisa.querySelector("button");
+                    let resultado = document.createElement("div");
+                    resultado.innerHTML = `
+                    <h3> ${titulo} </h3>
+                    <p>${autor}</p>
+                    <button>Adicionar à estante</button>
+                    `;
+                    let btnAdicionar = resultado.querySelector("button");
                     btnAdicionar.addEventListener("click", function () {
                         adicionarLivro(titulo, autor);
                     });
@@ -47,7 +48,9 @@ function adicionarLivro(titulo, autor) {
         categoria: "quero ler"
     };
     estante.push(livro);
+    salvarEstante();
     mostrarEstante();
+
 }
 
 //MOSTRAR LIVROS NA ESTANTE
@@ -73,7 +76,9 @@ function mostrarEstante() {
         <option value="lidos">Lidos</option>
         </select>
         </div> 
+        <button onclick="removerLivro(${i})">Remover</button>
         `;
+
         let elementoLivro = document.createElement("div");
         elementoLivro.innerHTML = conteudo;
 
@@ -95,7 +100,36 @@ function mostrarEstante() {
 //ALTERAR CATEGORIA
 function alterarCategoria(indice, categoria) {
     estante[indice].categoria = categoria;
+    salvarEstante();
     mostrarEstante();
+
 }
 
 btnPesquisar.addEventListener("click", pesquisarLivros);
+
+//local storage
+function salvarEstante() {
+    localStorage.setItem("minha estante", JSON.stringify(estante));
+}
+
+function carregarEstante() {
+    let livrosSalvos = localStorage.getItem("minha estante");
+
+    if (livrosSalvos !== null) {
+        estante = JSON.parse(livrosSalvos);
+
+    }
+    mostrarEstante();
+}
+
+function removerLivro(indice) {
+    estante.splice(indice, 1);
+
+    salvarEstante();
+    mostrarEstante();
+
+}
+
+carregarEstante();
+
+
