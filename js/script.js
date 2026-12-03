@@ -156,18 +156,30 @@ function alterarCategoria(indice, categoria) {
 
 btnPesquisar.addEventListener("click", pesquisarLivros);
 
+//FILTRAR ESTANTE
 function filtrarEstante(categoria) {
 
-    let livros = document.querySelectorAll(".livro");
+    let queroLer = document.getElementById("quero-ler").parentElement;
+    let lendo = document.getElementById("lendo").parentElement;
+    let lidos = document.getElementById("lidos").parentElement;
 
-    for (let i = 0; i < estante.length; i++) {
+    if (categoria == "todos") {
+        queroLer.style.display = "block";
+        lendo.style.display = "block";
+        lidos.style.display = "block";
 
-        if (categoria == "todos" || estante[i].categoria == categoria) {
-            livros[i].style.display = "block";
+    } else {
+        queroLer.style.display = "none";
+        lendo.style.display = "none";
+        lidos.style.display = "none";
+
+        if (categoria == "quero-ler") {
+            queroLer.style.display = "block";
+        } else if (categoria == "lendo") {
+            lendo.style.display = "block";
         } else {
-            livros[i].style.display = "none";
+            lidos.style.display = "block";
         }
-
     }
 }
 
