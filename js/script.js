@@ -1,15 +1,16 @@
 let pesquisaLivro = document.getElementById("pesquisa-livro");
 let btnPesquisar = document.getElementById("btn-pesquisar");
 let resultadoPesquisa = document.getElementById("resultados-pesquisa");
+let mensagemPesquisa = document.getElementById("mensagem-pesquisa");
 
 let estante = [];
 
 // PESQUISAR LIVROS
 function pesquisarLivros() {
     let nomeLivro = pesquisaLivro.value;
-
+    mensagemPesquisa.textContent = "";
     if (nomeLivro == "") {
-        alert("Digite o nome de um livro!");
+        mensagemPesquisa.textContent = "Digite o nome de um livro!";
         return;
     }
 
@@ -32,18 +33,34 @@ function pesquisarLivros() {
                     let titulo = livro.title;
                     let autor = livro.author_name ? livro.author_name[0] : "Autor desconhecido";
 
+                    let capa = "";
+
+                    if (livro.cover_i) {
+                        capa = "https://covers.openlibrary.org/b/id/" + livro.cover_i + "-M.jpg";
+                    }
+
                     let resultado = document.createElement("div");
 
                     resultado.innerHTML = `
-                    <h3>${titulo}</h3>
-                    <p>${autor}</p>
-                    <button>Adicionar à estante</button>
-                    `;
+ ${capa ? `<img src="${capa}" alt="Capa de ${titulo}">` : "<p>Capa indisponível</p>"}
+
+ <h3>${titulo}</h3>
+ <p>${autor}</p>
+
+ <select class="categoria-livro">
+ <option value="quero-ler">Quero Ler</option>
+ <option value="lendo">Lendo</option>
+ <option value="lidos">Lidos</option>
+ </select>
+
+ <button>Adicionar à estante</button>
+ `;
 
                     let btnAdicionar = resultado.querySelector("button");
+                    let selectCategoria = resultado.querySelector("select");
 
                     btnAdicionar.addEventListener("click", function () {
-                        adicionarLivro(titulo, autor);
+                        adicionarLivro(titulo, autor, selectCategoria.value, capa);
                     });
 
                     resultadoPesquisa.appendChild(resultado);
@@ -54,22 +71,35 @@ function pesquisarLivros() {
             }
         })
         .catch(erro => {
-            resultadoPesquisa.innerHTML =
-                `<p class="mensagem-erro">${erro.message}</p>`;
+            mensagemPesquisa.innerHTML = "<p> Nenhum livro encontrado. Tente outro termo.</p>";
         });
 }
 
 //ADICIONAR LIVRO A ESTANTE
-function adicionarLivro(titulo, autor) {
+function adicionarLivro(titulo, autor, categoria, capa) {
+
+    for (let i = 0; i < estante.length; i++) {
+        if (estante[i].titulo.toLowerCase() == titulo.toLowerCase() &&
+            estante[i].autor.toLowerCase() == autor.toLowerCase()) {
+
+            mensagemPesquisa.textContent = "Esse livro já está na sua estante!";
+            return;
+        }
+    }
+
     let livro = {
         titulo: titulo,
         autor: autor,
-        categoria: "quero ler"
+        categoria: categoria,
+        capa: capa
     };
+
     estante.push(livro);
+
     salvarEstante();
     mostrarEstante();
 
+    mensagemPesquisa.textContent = "Livro adicionado à estante!";
 }
 
 //MOSTRAR LIVROS NA ESTANTE
@@ -88,7 +118,7 @@ function mostrarEstante() {
         <div clas="livro">
         <h3>${livro.titulo}</h3>
         <p>${livro.autor}</p>
-
+        ${livro.capa ? `<img src="${livro.capa}" alt="capa de ${livro.titulo}">` : ""}
         <select>
         <option value="quero-ler">Quero ler</option>
         <option value="lendo">Lendo</option>
@@ -150,5 +180,3 @@ function removerLivro(indice) {
 }
 
 carregarEstante();
-
-
