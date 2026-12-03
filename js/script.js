@@ -42,19 +42,19 @@ function pesquisarLivros() {
                     let resultado = document.createElement("div");
 
                     resultado.innerHTML = `
- ${capa ? `<img src="${capa}" alt="Capa de ${titulo}">` : "<p>Capa indisponível</p>"}
+                    ${capa ? `<img src="${capa}" alt="Capa de ${titulo}">` : "<p>Capa indisponível</p>"}
 
- <h3>${titulo}</h3>
- <p>${autor}</p>
+                    <h3>${titulo}</h3>
+                     <p>${autor}</p>
 
- <select class="categoria-livro">
- <option value="quero-ler">Quero Ler</option>
- <option value="lendo">Lendo</option>
- <option value="lidos">Lidos</option>
- </select>
+                    <select class="categoria-livro">
+                    <option value="quero-ler">Quero Ler</option>
+                    <option value="lendo">Lendo</option>
+                    <option value="lidos">Lidos</option>
+                    </select>
 
- <button>Adicionar à estante</button>
- `;
+                    <button>Adicionar à estante</button>
+                    `;
 
                     let btnAdicionar = resultado.querySelector("button");
                     let selectCategoria = resultado.querySelector("select");
@@ -155,6 +155,21 @@ function alterarCategoria(indice, categoria) {
 }
 
 btnPesquisar.addEventListener("click", pesquisarLivros);
+
+function filtrarEstante(categoria) {
+
+    let livros = document.querySelectorAll(".livro");
+
+    for (let i = 0; i < estante.length; i++) {
+
+        if (categoria == "todos" || estante[i].categoria == categoria) {
+            livros[i].style.display = "block";
+        } else {
+            livros[i].style.display = "none";
+        }
+
+    }
+}
 
 //local storage
 function salvarEstante() {
