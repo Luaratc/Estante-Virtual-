@@ -185,3 +185,19 @@ padding: 18px;
 background-color: #f5f1eb;
 border-radius: 10px;
 }
+
+.filtros button {
+background-color: #795548;
+color: white;
+}
+
+.filtros button:hover {
+background-color: #5d4037;
+}
+
+.filtros button:focus,
+.filtros button:active {
+background-color: #5d4037;
+color: white;
+outline: none;
+}
